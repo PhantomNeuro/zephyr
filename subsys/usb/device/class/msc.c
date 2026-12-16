@@ -423,6 +423,14 @@ static bool modeSense6(void)
 	return write(sense6, sizeof(sense6));
 }
 
+static bool modeSense10(void)
+{
+	/* Mode parameter header (10): data length 6, no block descriptors */
+	uint8_t sense10[] = { 0x00, 0x06, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+
+	return write(sense10, sizeof(sense10));
+}
+
 static bool readFormatCapacity(void)
 {
 	uint8_t capacity[] = { 0x00, 0x00, 0x00, 0x08,
@@ -600,6 +608,12 @@ static void CBWDecode(uint8_t *buf, uint16_t size)
 			LOG_DBG(">> MODE_SENSE6");
 			if (check_cbw_data_length()) {
 				modeSense6();
+			}
+			break;
+		case MODE_SENSE10:
+			LOG_DBG(">> MODE_SENSE10");
+			if (check_cbw_data_length()) {
+				modeSense10();
 			}
 			break;
 		case READ_FORMAT_CAPACITIES:
